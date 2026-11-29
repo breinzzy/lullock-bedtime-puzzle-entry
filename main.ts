@@ -1,4 +1,8 @@
-// Lullock — The Keeper's Lantern (Node 22, standard library only).
+// Lullock — The Keeper's Lantern, v2 (Node 22, standard library only).
+// v2 rebuild after R1 #1101 (51.4%): three skies instead of one blue, seven
+// shore windows that go dark one per settled star, a bigger ring whose
+// settled stars join into the Sleeping Swan, and a breathing cue whose
+// inhale is visible in a single still frame (disc + halos + progress arc).
 // The game is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library and
 // no network request). This program hands it in: it copies game/ and
@@ -28,8 +32,10 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // bytes; the others refuse an entry the scorer would refuse (more than 4
 // screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of
 // game files, in all, or a path under game/ over 1000 bytes).
-// Lullock's own numbers: 4 screenshots, 1280x720 JPEG, each well under the
-// 256 KiB cap; game/ is 11 plain files, no network reference anywhere.
+// Lullock's own numbers (v2): 4 screenshots, 1280x720 JPEG, each well under the
+// 256 KiB cap; game/ is 11 plain files, no network reference anywhere;
+// the v2 dossier text stays under the 163,840-byte cap (render.js grew, but
+// the total source is still far below it).
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
